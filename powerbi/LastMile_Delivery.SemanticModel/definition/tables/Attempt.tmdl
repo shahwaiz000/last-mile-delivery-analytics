@@ -1,0 +1,114 @@
+table Attempt
+	lineageTag: 99213af9-1ade-548b-9ae8-046fddd8e610
+
+	column attempt_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: 06ac59bf-b043-53d0-ae5c-8eb495691eff
+		summarizeBy: none
+		sourceColumn: attempt_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: string
+		isHidden
+		lineageTag: b0c8c841-9756-58d9-b98f-532f97c0bd5f
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_code
+		dataType: string
+		isHidden
+		lineageTag: 06048edb-192c-5ab7-9138-fd78d137102b
+		summarizeBy: none
+		sourceColumn: station_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column attempt_type
+		dataType: string
+		lineageTag: 392e40ab-1fb3-506a-a71f-ced506353166
+		summarizeBy: none
+		sourceColumn: attempt_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column outcome
+		dataType: string
+		lineageTag: 173fe6dd-31bf-5f0e-8f94-55e4d51fad5b
+		summarizeBy: none
+		sourceColumn: outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_code
+		dataType: string
+		isHidden
+		lineageTag: f8ae5d5c-76bf-52ca-b138-dc32dd16eed6
+		summarizeBy: none
+		sourceColumn: reason_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_band
+		dataType: string
+		isHidden
+		lineageTag: 8ba7b236-e6f5-555f-9505-3abbf8cd27f1
+		summarizeBy: none
+		sourceColumn: time_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_band_label
+		dataType: string
+		lineageTag: 7ab8431b-39fa-50b7-8fc3-d49acb5d3f3f
+		summarizeBy: none
+		sourceColumn: time_band_label
+		sortByColumn: time_band_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_band_no
+		dataType: int64
+		isHidden
+		lineageTag: 617708ac-2c54-5b5f-9076-574b65dcb3a0
+		summarizeBy: none
+		sourceColumn: time_band_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column attempts
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 81067714-7c7b-5dd0-b36b-342bb8a016ed
+		summarizeBy: sum
+		sourceColumn: attempts
+
+		annotation SummarizationSetBy = Automatic
+
+	column calls_made
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 55b45860-01f9-57dc-94b8-16cd59a54616
+		summarizeBy: sum
+		sourceColumn: calls_made
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Attempt = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "bi", Item = "pbi_attempt"]}[Data],
+				    Short = Table.AddColumn(Table.AddColumn(View, "time_band_label", each Text.AfterDelimiter([time_band], ". "), type text), "time_band_no", each Number.From(Text.Start([time_band], 1)), Int64.Type)
+				in
+				    Short
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,191 @@
+table Calendar
+	dataCategory: Time
+	lineageTag: e55a3c21-c82a-5528-ba13-03bd282718e3
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isKey
+		lineageTag: 40c70634-da1b-5644-bb22-8b7d822ecf3d
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5b8ca18d-64ca-5949-9922-8e928690c255
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2303c0bb-c921-575a-8ee1-be035cc0e1a9
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 1e93a7ff-05f0-582e-b189-e6e872377a0d
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9b995109-5744-5f0e-a038-8e55a9ab0a5c
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: a1734632-3d9e-5a8c-ae06-8b96a06b1b41
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 5de38612-4793-564a-a09d-d2ed33ca8cca
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: bff23638-b89d-52c5-9386-b828f8a9a3cf
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_label
+		dataType: string
+		lineageTag: b0e2f3a2-8d49-5a0d-acc7-4f2de70571ed
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 71a7f6cd-fac0-5f8b-a3ac-1ab1cb067f6d
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_no
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5a4c7aef-6eec-54b2-83e1-7c7eb7aec5d2
+		summarizeBy: none
+		sourceColumn: weekday_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_name
+		dataType: string
+		lineageTag: 6016e3fe-b8bc-5aa2-9a63-791acac27b56
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: f76e5e70-0a58-5ca8-b769-a199754f81a9
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_period
+		dataType: string
+		lineageTag: 78a28c22-f2aa-536b-9268-8df9a6226642
+		summarizeBy: none
+		sourceColumn: month_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_period_short
+		dataType: string
+		lineageTag: 804e04b7-b479-58db-814c-bf79156132f9
+		summarizeBy: none
+		sourceColumn: month_period_short
+		sortByColumn: month_period_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_period_no
+		dataType: int64
+		isHidden
+		lineageTag: 4927a4e1-07f1-5ca0-9b0b-a0df0c26234b
+		summarizeBy: none
+		sourceColumn: month_period_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name
+		dataType: string
+		lineageTag: f8ccd040-155e-53d4-81f2-67e44f315cec
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		lineageTag: 3f1e5e10-6f96-5933-b010-23b83ff5aa53
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_ramadan
+		dataType: boolean
+		lineageTag: 78e203c2-8516-5d97-887c-54da5d642fc2
+		summarizeBy: none
+		sourceColumn: is_ramadan
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: string
+		lineageTag: 064fee98-1e57-58d4-8ecd-33211de3f4d7
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "bi", Item = "pbi_calendar"]}[Data],
+				    Short = Table.AddColumn(Table.AddColumn(View, "month_period_short", each if Text.StartsWith([month_period], "Salary") then "1-7" else if Text.StartsWith([month_period], "Mid") then "8-20" else "21+", type text), "month_period_no", each if Text.StartsWith([month_period], "Salary") then 1 else if Text.StartsWith([month_period], "Mid") then 2 else 3, Int64.Type)
+				in
+				    Short
+
+	annotation PBI_ResultType = Table

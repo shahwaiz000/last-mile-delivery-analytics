@@ -1,0 +1,363 @@
+table 'Key Measures'
+	lineageTag: 9d856a75-9ff8-5dba-9c00-3091f6a57c5a
+
+	measure Shipments = COUNTROWS ( Shipment )
+		formatString: #,0
+		displayFolder: 1 Shipments
+		lineageTag: 777c8d7a-29db-5190-ab30-a69480bbfa43
+
+	measure 'Completed Shipments' = CALCULATE ( [Shipments], Shipment[is_completed] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Shipments
+		lineageTag: dcb090a6-5d26-52cd-abb9-fa9be15979c8
+
+	measure Delivered = CALCULATE ( [Shipments], Shipment[final_status] = "Delivered" )
+		formatString: #,0
+		displayFolder: 1 Shipments
+		lineageTag: 686fd285-f7a8-5a0f-8106-84fd020d31df
+
+	measure 'Returned to Sender' = CALCULATE ( [Shipments], Shipment[final_status] = "Returned to Sender" )
+		formatString: #,0
+		displayFolder: 1 Shipments
+		lineageTag: c0581f12-25bf-5756-a4d1-6662cc3983e8
+
+	measure 'Avg Shipments per Day' = DIVIDE ( [Shipments], DISTINCTCOUNT ( Shipment[hub_received_date] ) )
+		formatString: #,0
+		displayFolder: 1 Shipments
+		lineageTag: c81fcbad-c799-5fe2-86a8-1c96354f64f5
+
+	measure 'Delivery Success %' = DIVIDE ( [Delivered], [Completed Shipments] )
+		formatString: 0.0%
+		displayFolder: 1 Shipments
+		lineageTag: 1ce9b1f4-8953-589f-9d93-74c8e8cddb38
+
+	measure 'RTS %' = DIVIDE ( [Returned to Sender], [Completed Shipments] )
+		formatString: 0.0%
+		displayFolder: 1 Shipments
+		lineageTag: 4b3dce7a-53a6-5747-82fe-02440414cd0b
+
+	measure 'First-Day Delivery %' = DIVIDE ( CALCULATE ( [Completed Shipments], Shipment[is_first_day_delivery] = TRUE () ), [Completed Shipments] )
+		formatString: 0.0%
+		displayFolder: 1 Shipments
+		lineageTag: b2288246-c852-5aa7-abf4-c84920abaafb
+
+	measure 'COD First-Day %' = CALCULATE ( [First-Day Delivery %], Shipment[payment_type] = "COD" )
+		formatString: 0.0%
+		displayFolder: 1 Shipments
+		lineageTag: cb82ca6e-efd6-500a-a635-7873f08ef4e2
+
+	measure 'Prepaid First-Day %' = CALCULATE ( [First-Day Delivery %], Shipment[payment_type] = "Prepaid" )
+		formatString: 0.0%
+		displayFolder: 1 Shipments
+		lineageTag: 129ecfe6-64f7-5e32-a79f-0bd4ae2abcfe
+
+	measure 'On-Time %' = DIVIDE ( CALCULATE ( [Completed Shipments], Shipment[is_on_time] = TRUE () ), [Completed Shipments] )
+		formatString: 0.0%
+		displayFolder: 1 Shipments
+		lineageTag: 174604a0-42fa-5bd5-b4dc-baf637e8d3ba
+
+	measure 'Avg Attempts per Shipment' = DIVIDE ( CALCULATE ( SUM ( Shipment[attempt_count] ), Shipment[is_completed] = TRUE () ), [Completed Shipments] )
+		formatString: 0.00
+		displayFolder: 1 Shipments
+		lineageTag: a016c894-b369-50d0-a435-4d87a925a1ed
+
+	measure 'Avg Days to Deliver' = AVERAGE ( Shipment[days_hub_to_delivery] )
+		formatString: 0.0
+		displayFolder: 1 Shipments
+		lineageTag: e1fedd55-4838-534e-90cb-1b4561d78044
+
+	measure 'Shipments LY' = CALCULATE ( [Shipments], SAMEPERIODLASTYEAR ( 'Calendar'[date] ) )
+		formatString: #,0
+		displayFolder: 2 vs Last Year
+		lineageTag: 7606e946-d5e2-51ca-9ccf-d5161f82bd04
+
+	measure 'Shipments vs LY %' = DIVIDE ( [Shipments] - [Shipments LY], [Shipments LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 vs Last Year
+		lineageTag: ecac92a6-cb50-5fb2-a331-c8ee6528b18b
+
+	measure 'Delivery Success % LY' = CALCULATE ( [Delivery Success %], SAMEPERIODLASTYEAR ( 'Calendar'[date] ) )
+		formatString: 0.0%
+		displayFolder: 2 vs Last Year
+		lineageTag: 8022dbb8-5e8a-5c88-ab15-871b82f85e86
+
+	measure 'Delivery Success vs LY pts' = IF ( NOT ISBLANK ( [Delivery Success % LY] ), ( [Delivery Success %] - [Delivery Success % LY] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 vs Last Year
+		lineageTag: 4b02a132-a6e1-5d38-b500-b310289da2a4
+
+	measure 'First-Day % LY' = CALCULATE ( [First-Day Delivery %], SAMEPERIODLASTYEAR ( 'Calendar'[date] ) )
+		formatString: 0.0%
+		displayFolder: 2 vs Last Year
+		lineageTag: 6507a126-19fa-5d2f-b0c5-cecc370527b4
+
+	measure 'First-Day vs LY pts' = IF ( NOT ISBLANK ( [First-Day % LY] ), ( [First-Day Delivery %] - [First-Day % LY] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 vs Last Year
+		lineageTag: d099cf6f-3102-570d-a2e1-f24823211f81
+
+	measure 'RTS % LY' = CALCULATE ( [RTS %], SAMEPERIODLASTYEAR ( 'Calendar'[date] ) )
+		formatString: 0.0%
+		displayFolder: 2 vs Last Year
+		lineageTag: 056d7af3-b582-54e6-9310-f164a48c317b
+
+	measure 'RTS vs LY pts' = IF ( NOT ISBLANK ( [RTS % LY] ), ( [RTS %] - [RTS % LY] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 vs Last Year
+		lineageTag: c3856cb7-0d69-53ba-abe1-3e5b1b6b5cec
+
+	measure 'On-Time % LY' = CALCULATE ( [On-Time %], SAMEPERIODLASTYEAR ( 'Calendar'[date] ) )
+		formatString: 0.0%
+		displayFolder: 2 vs Last Year
+		lineageTag: 56c8b844-3239-5d67-8f75-e326b4dde743
+
+	measure 'On-Time vs LY pts' = IF ( NOT ISBLANK ( [On-Time % LY] ), ( [On-Time %] - [On-Time % LY] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2 vs Last Year
+		lineageTag: 974ea22f-2a6b-50b2-b1ce-805044023da5
+
+	measure 'Failed Attempts LY' = CALCULATE ( [Failed Attempts], SAMEPERIODLASTYEAR ( 'Calendar'[date] ) )
+		formatString: #,0
+		displayFolder: 2 vs Last Year
+		lineageTag: 154c3efa-a30a-579a-af1c-eaf3b62efd78
+
+	measure 'Failed Attempts vs LY %' = DIVIDE ( [Failed Attempts] - [Failed Attempts LY], [Failed Attempts LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 vs Last Year
+		lineageTag: b38fe5c4-96b0-55dd-b514-ce2d9ce194ed
+
+	measure 'COD Collected LY' = CALCULATE ( [COD Collected], SAMEPERIODLASTYEAR ( 'Calendar'[date] ) )
+		formatString: #,0
+		displayFolder: 2 vs Last Year
+		lineageTag: e8921c90-f2c8-5bfe-a9c9-fa7eb759fcad
+
+	measure 'COD Collected vs LY %' = DIVIDE ( [COD Collected] - [COD Collected LY], [COD Collected LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 vs Last Year
+		lineageTag: ffe94fe7-621f-5460-b522-0a5535448a86
+
+	measure 'Shipments vs LY Text' = VAR v = [Shipments vs LY %] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ), "Select a year to compare", ISBLANK ( v ), "No prior year to compare", IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period LY" )
+		displayFolder: 3 KPI Cards
+		lineageTag: d1982565-2014-594f-a4e7-0cd1b7d9c7bf
+
+	measure 'Shipments vs LY Color' = VAR v = [Shipments vs LY %] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ) || ISBLANK ( v ), "#657275", v >= 0, "#2E7D5B", "#C0392B" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 7352a294-89ff-57dc-9a45-e2271e9c5eb9
+
+	measure 'Delivery Success vs LY Text' = VAR v = [Delivery Success vs LY pts] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ), "Select a year to compare", ISBLANK ( v ), "No prior year to compare", IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0" ) & " pts vs same period LY" )
+		displayFolder: 3 KPI Cards
+		lineageTag: dc342929-c34a-56bd-ae6b-c5819964d70a
+
+	measure 'Delivery Success vs LY Color' = VAR v = [Delivery Success vs LY pts] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ) || ISBLANK ( v ), "#657275", v >= 0, "#2E7D5B", "#C0392B" )
+		displayFolder: 3 KPI Cards
+		lineageTag: cab7ebbc-6421-518d-b59e-3934e70a14f8
+
+	measure 'First-Day vs LY Text' = VAR v = [First-Day vs LY pts] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ), "Select a year to compare", ISBLANK ( v ), "No prior year to compare", IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0" ) & " pts vs same period LY" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 41468c0f-e9dc-5c2c-ad59-feaf9e133474
+
+	measure 'First-Day vs LY Color' = VAR v = [First-Day vs LY pts] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ) || ISBLANK ( v ), "#657275", v >= 0, "#2E7D5B", "#C0392B" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 28db674e-2d1c-5c02-9b95-ab98895c5341
+
+	measure 'RTS vs LY Text' = VAR v = [RTS vs LY pts] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ), "Select a year to compare", ISBLANK ( v ), "No prior year to compare", IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0" ) & " pts vs same period LY" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 2c72609f-b801-5dd4-b810-7df339bf78eb
+
+	measure 'RTS vs LY Color' = VAR v = [RTS vs LY pts] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ) || ISBLANK ( v ), "#657275", v <= 0, "#2E7D5B", "#C0392B" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 522ec5b9-a0b1-5b5f-80a0-17daed8a0ffe
+
+	measure 'On-Time vs LY Text' = VAR v = [On-Time vs LY pts] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ), "Select a year to compare", ISBLANK ( v ), "No prior year to compare", IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0" ) & " pts vs same period LY" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 36f1a295-cf42-54bb-8d5d-5d4b5c02cd43
+
+	measure 'On-Time vs LY Color' = VAR v = [On-Time vs LY pts] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ) || ISBLANK ( v ), "#657275", v >= 0, "#2E7D5B", "#C0392B" )
+		displayFolder: 3 KPI Cards
+		lineageTag: a37ac60b-0854-56b6-8998-9716865e25f5
+
+	measure 'Failed Attempts vs LY Text' = VAR v = [Failed Attempts vs LY %] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ), "Select a year to compare", ISBLANK ( v ), "No prior year to compare", IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period LY" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 4a2c2a95-dbe0-54e3-9ab8-e24ec9b29f89
+
+	measure 'Failed Attempts vs LY Color' = VAR v = [Failed Attempts vs LY %] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ) || ISBLANK ( v ), "#657275", v <= 0, "#2E7D5B", "#C0392B" )
+		displayFolder: 3 KPI Cards
+		lineageTag: aeace69d-174c-5c25-a92a-3c232ba45dd5
+
+	measure 'COD Collected vs LY Text' = VAR v = [COD Collected vs LY %] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ), "Select a year to compare", ISBLANK ( v ), "No prior year to compare", IF ( v >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( v ), "0.0%" ) & " vs same period LY" )
+		displayFolder: 3 KPI Cards
+		lineageTag: e3bc76b3-aae2-5229-a205-094f1f10c216
+
+	measure 'COD Collected vs LY Color' = VAR v = [COD Collected vs LY %] RETURN SWITCH ( TRUE (), NOT HASONEVALUE ( 'Calendar'[year] ) || ISBLANK ( v ), "#657275", v >= 0, "#2E7D5B", "#C0392B" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 43176420-494a-5768-aa3c-0f95eb18aa0f
+
+	measure 'Top 5 City Success %' = VAR r = RANKX ( ALLSELECTED ( Station[city_name] ), [Delivery Success %], , DESC, Dense ) RETURN IF ( HASONEVALUE ( Station[city_name] ) && r <= 5, [Delivery Success %] )
+		formatString: 0.0%
+		displayFolder: 3 KPI Cards
+		lineageTag: 303d0c99-657e-526d-aa6d-9c2393de8b1c
+
+	measure 'Bottom 5 City Success %' = VAR r = RANKX ( ALLSELECTED ( Station[city_name] ), [Delivery Success %], , ASC, Dense ) RETURN IF ( HASONEVALUE ( Station[city_name] ) && r <= 5, [Delivery Success %] )
+		formatString: 0.0%
+		displayFolder: 3 KPI Cards
+		lineageTag: d6ac6174-3bd5-589a-8283-1840d38c4081
+
+	measure 'Active Stations' = DISTINCTCOUNT ( Shipment[station_code] )
+		formatString: #,0
+		displayFolder: 6 Stations
+		lineageTag: fbfafed3-af16-576c-9cf3-cf2c6d383104
+
+	measure 'Shipments per Station' = DIVIDE ( [Shipments], [Active Stations] )
+		formatString: #,0
+		displayFolder: 6 Stations
+		lineageTag: 53de59a1-e83d-55c9-9464-3a396f1120b2
+
+	measure 'Station Rank' = IF ( HASONEVALUE ( Station[station_label] ), RANKX ( ALLSELECTED ( Station[station_label], Station[city_name], Station[station_type] ), [Delivery Success %], , DESC, Dense ) )
+		formatString: #,0
+		displayFolder: 6 Stations
+		lineageTag: 2e836989-7527-509e-bc2d-c3f65ddb9817
+
+	measure 'Success Bubble Color' = IF ( [Delivery Success %] < 0.93, "#C0392B", "#3861AA" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 2e2e7c4c-aab5-5857-b36a-464a69d1d47f
+
+	measure 'Data As Of Text' = FORMAT ( CALCULATE ( MAX ( Attempt[attempt_date] ), REMOVEFILTERS () ), "dd mmm yyyy" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 9c6dd1bc-d73a-529f-8b0b-199daf3bf147
+
+	measure 'Success Font Color' = IF ( [Delivery Success %] < 0.93, "#C0392B", "#2B2F33" )
+		displayFolder: 3 KPI Cards
+		lineageTag: 8aa58c96-ef82-536d-be32-3bea0bde3b62
+
+	measure 'Peak Day Shipments' = MAXX ( VALUES ( 'Calendar'[date] ), [Shipments] )
+		formatString: #,0
+		displayFolder: 1 Shipments
+		lineageTag: 07f43ebd-abd4-5368-b4d3-aee8fd55f911
+
+	measure 'Top 5 Station Success %' = VAR r = RANKX ( ALLSELECTED ( Station[station_label] ), [Delivery Success %], , DESC, Dense ) RETURN IF ( HASONEVALUE ( Station[station_label] ) && r <= 5, [Delivery Success %] )
+		formatString: 0.0%
+		displayFolder: 6 Stations
+		lineageTag: 032db8ac-ecce-57ba-8ca0-0b4030f88f32
+
+	measure 'Bottom 5 Station Success %' = VAR r = RANKX ( ALLSELECTED ( Station[station_label] ), [Delivery Success %], , ASC, Dense ) RETURN IF ( HASONEVALUE ( Station[station_label] ) && r <= 5, [Delivery Success %] )
+		formatString: 0.0%
+		displayFolder: 6 Stations
+		lineageTag: 443511e6-7f94-569e-8454-6ec337ff9a89
+
+	measure 'Top 7 Merchant RTS %' = VAR r = RANKX ( ALLSELECTED ( Merchant[merchant_name] ), [RTS %], , DESC, Dense ) RETURN IF ( HASONEVALUE ( Merchant[merchant_name] ) && r <= 7, [RTS %] )
+		formatString: 0.0%
+		displayFolder: 1 Shipments
+		lineageTag: bde7045f-76e4-5906-8bb6-1a98903a7ad4
+
+	measure 'Top 7 Region COD' = VAR r = RANKX ( ALLSELECTED ( Station[region] ), [COD Collected], , DESC, Dense ) RETURN IF ( HASONEVALUE ( Station[region] ) && r <= 7, [COD Collected] )
+		formatString: #,0
+		displayFolder: 5 COD and Finance
+		lineageTag: 44b7a268-09bd-5e77-a89c-4fe008f6addf
+
+	measure Attempts = SUM ( Attempt[attempts] )
+		formatString: #,0
+		displayFolder: 4 Attempts and Drivers
+		lineageTag: 38a498a6-ed58-5f13-86fc-2e9809ac2ac5
+
+	measure 'Successful Attempts' = CALCULATE ( [Attempts], Attempt[outcome] = "Delivered" )
+		formatString: #,0
+		displayFolder: 4 Attempts and Drivers
+		lineageTag: 2f5aaca1-f186-5913-a3d7-26a7e7151c97
+
+	measure 'Failed Attempts' = CALCULATE ( [Attempts], Attempt[outcome] = "Failed" )
+		formatString: #,0
+		displayFolder: 4 Attempts and Drivers
+		lineageTag: d8dd0fbe-3811-5a73-ab45-58fdcf36765f
+
+	measure 'Attempt Success %' = DIVIDE ( [Successful Attempts], [Attempts] )
+		formatString: 0.0%
+		displayFolder: 4 Attempts and Drivers
+		lineageTag: a9919b69-d85a-5773-a109-fc7cec791bb1
+
+	measure 'First-Attempt Success %' = CALCULATE ( [Attempt Success %], Attempt[attempt_type] = "First attempt" )
+		formatString: 0.0%
+		displayFolder: 4 Attempts and Drivers
+		lineageTag: 736305ab-3c16-5fe8-9a1a-63b57b731295
+
+	measure 'Failed Attempt Share %' = DIVIDE ( [Failed Attempts], CALCULATE ( [Failed Attempts], REMOVEFILTERS ( 'Failure Reason' ) ) )
+		formatString: 0.0%
+		displayFolder: 4 Attempts and Drivers
+		lineageTag: 1ce4925c-3484-5ba5-9c44-32e351f8b650
+
+	measure 'Wrong Address %' = DIVIDE ( CALCULATE ( [Failed Attempts], 'Failure Reason'[reason_code] = "FR03" ), [Failed Attempts] )
+		formatString: 0.0%
+		displayFolder: 4 Attempts and Drivers
+		lineageTag: 55b1bfbe-a4d1-5429-b417-fad3257fac84
+
+	measure 'COD Orders' = COUNTROWS ( Settlement )
+		formatString: #,0
+		displayFolder: 5 COD and Finance
+		lineageTag: 35600c97-1f7e-5fde-b1ed-4c43a8a8feeb
+
+	measure 'COD Collected' = SUM ( Settlement[cod_amount] )
+		formatString: #,0
+		displayFolder: 5 COD and Finance
+		lineageTag: 215ebbfd-114e-55cd-827c-8714473c885b
+
+	measure 'Cash Collected' = CALCULATE ( [COD Collected], Settlement[payment_method] = "Cash" )
+		formatString: #,0
+		displayFolder: 5 COD and Finance
+		lineageTag: 3097e474-7737-5c09-b02f-726977801c67
+
+	measure 'POS Collected' = CALCULATE ( [COD Collected], Settlement[payment_method] = "POS" )
+		formatString: #,0
+		displayFolder: 5 COD and Finance
+		lineageTag: 237bef12-8c4e-5cc5-81c0-1de1141ee48d
+
+	measure 'POS Share %' = DIVIDE ( [POS Collected], [COD Collected] )
+		formatString: 0.0%
+		displayFolder: 5 COD and Finance
+		lineageTag: a8bade61-0a1b-5c0f-b711-06a653c02daa
+
+	measure 'Avg COD Order' = DIVIDE ( [COD Collected], [COD Orders] )
+		formatString: 0.00
+		displayFolder: 5 COD and Finance
+		lineageTag: 6afb367d-6965-5ed5-acd3-8e1c20fc1e80
+
+	measure 'COD Pending' = SUM ( Settlement[pending_amount] )
+		formatString: #,0
+		displayFolder: 5 COD and Finance
+		lineageTag: 7508570b-bdf9-592b-920d-f7ec0ae67f04
+
+	measure 'Pending Orders' = CALCULATE ( [COD Orders], Settlement[settlement_status] = "Pending" )
+		formatString: #,0
+		displayFolder: 5 COD and Finance
+		lineageTag: 3e200475-bd5d-59dd-9e8e-b47e53cd14ff
+
+	measure 'Short Handovers' = CALCULATE ( [COD Orders], Settlement[is_short] = TRUE () )
+		formatString: #,0
+		displayFolder: 5 COD and Finance
+		lineageTag: e51033ec-3ac1-5d29-b073-231de8c02bf8
+
+	measure 'Short Handover %' = DIVIDE ( [Short Handovers], CALCULATE ( [COD Orders], Settlement[payment_method] = "Cash" ) )
+		formatString: 0.0%
+		displayFolder: 5 COD and Finance
+		lineageTag: 16f9947c-1e37-54a9-ba69-26285707f5d9
+
+	measure 'Avg Days to Clear Short' = CALCULATE ( AVERAGE ( Settlement[days_to_close] ), Settlement[is_short] = TRUE () )
+		formatString: 0.0
+		displayFolder: 5 COD and Finance
+		lineageTag: 7eeef645-0181-548d-aaf8-792518ac6cf0
+
+	measure 'Next-Day Deposit %' = DIVIDE ( CALCULATE ( [COD Orders], Settlement[is_deposit_on_time] = TRUE () ), CALCULATE ( [COD Orders], NOT ISBLANK ( Settlement[deposit_date] ) ) )
+		formatString: 0.0%
+		displayFolder: 5 COD and Finance
+		lineageTag: 54a30989-e5db-5aaf-92c8-a046131bc78f
+
+	column Value
+		isHidden
+		lineageTag: 47875a48-1b2a-5045-a8fa-8afeab5a8e6a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = {BLANK()}

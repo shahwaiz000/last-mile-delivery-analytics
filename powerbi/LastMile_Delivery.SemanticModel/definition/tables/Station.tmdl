@@ -1,0 +1,109 @@
+table Station
+	lineageTag: 1ab5dbd3-9115-58e0-947c-509d85d8efae
+
+	column station_code
+		dataType: string
+		lineageTag: 9ffdd273-5e2e-515e-b528-0900d6958b9e
+		summarizeBy: none
+		sourceColumn: station_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_name
+		dataType: string
+		lineageTag: 7362de78-e0e0-5bf9-9f6d-01e5433fc4a4
+		summarizeBy: none
+		sourceColumn: station_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_label
+		dataType: string
+		lineageTag: 388bda51-8738-583b-a4bc-6b1d785320c4
+		summarizeBy: none
+		sourceColumn: station_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_type
+		dataType: string
+		lineageTag: 8f507886-4069-5952-a3cc-558d9912aa6b
+		summarizeBy: none
+		sourceColumn: station_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_name
+		dataType: string
+		dataCategory: City
+		lineageTag: c4cc79e4-bcc1-511b-98a2-f97df27e2089
+		summarizeBy: none
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: bdb82566-678c-5696-8bb9-50ab58fdef12
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		dataCategory: Country
+		lineageTag: 3fea73b8-7fcb-5430-ace3-53ad11c363ab
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		formatString: 0.00000
+		dataCategory: Latitude
+		lineageTag: cf5cfac4-2cd1-5d9d-abb5-3266dae04180
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		formatString: 0.00000
+		dataCategory: Longitude
+		lineageTag: bcb2a029-9ede-5379-8722-0e62ff8fe794
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_from_hub
+		dataType: int64
+		formatString: 0
+		lineageTag: 0df127d9-cf51-5964-aaff-034b60c8578f
+		summarizeBy: none
+		sourceColumn: days_from_hub
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_promise
+		dataType: string
+		lineageTag: add5a9ef-c923-562c-a813-05ca3ac1bf22
+		summarizeBy: none
+		sourceColumn: delivery_promise
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Station = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "bi", Item = "pbi_station"]}[Data]
+				in
+				    View
+
+	annotation PBI_ResultType = Table

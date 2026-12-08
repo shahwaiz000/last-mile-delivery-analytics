@@ -1,0 +1,47 @@
+table 'Failure Reason'
+	lineageTag: 617db7d0-f333-5986-b610-d729cd37ce77
+
+	column reason_code
+		dataType: string
+		isHidden
+		lineageTag: d9864a4f-0e1f-53ba-89c3-ff88f491b96f
+		summarizeBy: none
+		sourceColumn: reason_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason
+		dataType: string
+		lineageTag: de46e4ba-9e94-5bed-9d4e-f5be64f032f6
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_group
+		dataType: string
+		lineageTag: 404fa244-2b07-570a-8d0c-5e8ed3025ca6
+		summarizeBy: none
+		sourceColumn: reason_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_short
+		dataType: string
+		lineageTag: 22e0ecaf-7ce4-5ae3-9711-70d1a2efb910
+		summarizeBy: none
+		sourceColumn: reason_short
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Failure Reason' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "bi", Item = "pbi_failure_reason"]}[Data],
+				    Short = Table.AddColumn(View, "reason_short", each Record.FieldOrDefault([FR01 = "No answer", FR02 = "Not at home", FR03 = "Wrong address", FR04 = "Reschedule", FR05 = "Refused", FR06 = "Cash not ready", FR07 = "Other", FR08 = "Other"], [reason_code], [reason]), type text)
+				in
+				    Short
+
+	annotation PBI_ResultType = Table

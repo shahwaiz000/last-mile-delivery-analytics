@@ -1,0 +1,39 @@
+relationship 569ed106-6435-5787-8cd9-0c99706a7d50
+	fromColumn: Shipment.hub_received_date
+	toColumn: Calendar.date
+
+relationship c3cd1404-4c6d-51f2-a6ab-dc6377ace904
+	fromColumn: Shipment.station_code
+	toColumn: Station.station_code
+
+relationship 4fe80be8-4568-5265-bf9a-56cb9e95a81f
+	fromColumn: Shipment.merchant_id
+	toColumn: Merchant.merchant_id
+
+relationship 9ea7fd58-5b08-5100-8e61-2ddf4c53e7c1
+	fromColumn: Attempt.attempt_date
+	toColumn: Calendar.date
+
+relationship a49d1cba-3a84-5141-90eb-d638132433dd
+	fromColumn: Attempt.station_code
+	toColumn: Station.station_code
+
+relationship b0d80c24-9d36-54ec-8057-4dff021d8e9e
+	fromColumn: Attempt.driver_id
+	toColumn: Driver.driver_id
+
+relationship a7df34f7-4fab-578d-ad79-9ac6bde7cab1
+	fromColumn: Attempt.reason_code
+	toColumn: 'Failure Reason'.reason_code
+
+relationship 12ee4c2d-22c1-5320-bee4-7dd046fb91c2
+	fromColumn: Settlement.delivered_date
+	toColumn: Calendar.date
+
+relationship a87781b2-1bcc-5114-9da8-518b21cf0f19
+	fromColumn: Settlement.station_code
+	toColumn: Station.station_code
+
+relationship 60ca80a1-6906-5877-b68a-f65f52ad7916
+	fromColumn: Settlement.driver_id
+	toColumn: Driver.driver_id

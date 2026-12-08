@@ -1,0 +1,16 @@
+# Data files are large; they are rebuilt by the scripts
+data/raw/*.csv
+data/clean/*.csv
+data/*.xlsx
+
+# Instructor's design system is private and must not be published
+Dashboard_Design_System.html
+
+# Power BI local files
+*.pbix.bak
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Python
+__pycache__/
+.venv/

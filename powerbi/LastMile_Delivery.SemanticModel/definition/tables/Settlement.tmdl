@@ -1,0 +1,135 @@
+table Settlement
+	lineageTag: 78ebcbbd-0e6c-557f-b784-0adb9e397ff8
+
+	column driver_id
+		dataType: string
+		isHidden
+		lineageTag: 07858973-242b-5b14-aad9-080e8a1968cf
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column station_code
+		dataType: string
+		isHidden
+		lineageTag: ef1794aa-f6d0-5504-8c27-c07e10bde971
+		summarizeBy: none
+		sourceColumn: station_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: 51b5442d-76eb-546b-b267-ed6dfdc7787e
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 4b9523e3-7ff2-5a0a-8937-4df63682b326
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_amount
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 99d1e09c-00f4-593d-a372-527a549b7981
+		summarizeBy: sum
+		sourceColumn: cod_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_handed_over
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 559b4ea6-fcc4-538d-8214-e683b2b65a55
+		summarizeBy: sum
+		sourceColumn: amount_handed_over
+
+		annotation SummarizationSetBy = Automatic
+
+	column pending_amount
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: 10a0c64e-604a-5a66-b0f8-875bd668e033
+		summarizeBy: sum
+		sourceColumn: pending_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_status
+		dataType: string
+		lineageTag: d8c30e05-d593-52da-90b5-3677f2201b73
+		summarizeBy: none
+		sourceColumn: settlement_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_short
+		dataType: boolean
+		isHidden
+		lineageTag: 50c569cc-02ec-55ab-a6c6-76c1b42c497e
+		summarizeBy: none
+		sourceColumn: is_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_to_close
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: aeaefc0a-1f14-5c00-8e6a-436f56810c85
+		summarizeBy: none
+		sourceColumn: days_to_close
+
+		annotation SummarizationSetBy = Automatic
+
+	column deposit_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: 9823b50b-1280-5a79-b297-e91dfbc2181e
+		summarizeBy: none
+		sourceColumn: deposit_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_to_deposit
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: afd09697-50c5-538b-a361-011345114baa
+		summarizeBy: none
+		sourceColumn: days_to_deposit
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_deposit_on_time
+		dataType: boolean
+		isHidden
+		lineageTag: 0717641d-cd90-5786-9d99-41f1ba4ab5d7
+		summarizeBy: none
+		sourceColumn: is_deposit_on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Settlement = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "bi", Item = "pbi_settlement"]}[Data]
+				in
+				    View
+
+	annotation PBI_ResultType = Table

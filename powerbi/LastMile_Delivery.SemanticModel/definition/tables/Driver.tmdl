@@ -1,0 +1,95 @@
+table Driver
+	lineageTag: b3e88f76-e857-5bed-9a21-1970298552d1
+
+	column driver_id
+		dataType: string
+		lineageTag: e9f4e30e-f2b2-5301-9ba4-270799ea4f2b
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_name
+		dataType: string
+		lineageTag: 74d6bc04-5a5e-5b48-8f29-bcffe41ebaee
+		summarizeBy: none
+		sourceColumn: driver_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_label
+		dataType: string
+		lineageTag: 81558a84-e053-5ea2-bf4f-53a8b5e5ac05
+		summarizeBy: none
+		sourceColumn: driver_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_type
+		dataType: string
+		lineageTag: 590b9c64-70d2-55eb-b2f8-9f6f56d3a455
+		summarizeBy: none
+		sourceColumn: driver_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier
+		dataType: string
+		lineageTag: 70e29433-481b-5b8b-a77b-4c4288a33600
+		summarizeBy: none
+		sourceColumn: supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: dfb9a0c9-9572-5b7c-8100-75d55dbbae9e
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_station
+		dataType: string
+		lineageTag: 66f6f72a-54d2-5d8e-9de6-09ee5a15c616
+		summarizeBy: none
+		sourceColumn: home_station
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a39e3c41-29a5-5217-9732-1628c9bcf133
+		summarizeBy: none
+		sourceColumn: join_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column exit_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: ad7410f9-aa06-5e9b-b35e-eb01952bbcee
+		summarizeBy: none
+		sourceColumn: exit_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		lineageTag: 11e8a07e-b959-576a-8c86-60c54b7bc809
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Driver = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "bi", Item = "pbi_driver"]}[Data]
+				in
+				    View
+
+	annotation PBI_ResultType = Table

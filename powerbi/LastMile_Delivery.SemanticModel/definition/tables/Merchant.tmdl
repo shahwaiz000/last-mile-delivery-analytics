@@ -1,0 +1,46 @@
+table Merchant
+	lineageTag: a5e11975-88e7-511f-a46f-b86f153fd6e8
+
+	column merchant_id
+		dataType: string
+		isHidden
+		lineageTag: 39b02fa9-2f31-51ae-a180-d7f84a90a478
+		summarizeBy: none
+		sourceColumn: merchant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchant_name
+		dataType: string
+		lineageTag: ce19985f-67a4-5c17-92d0-11f1006e00fd
+		summarizeBy: none
+		sourceColumn: merchant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: f2df2717-444e-5957-8908-ebbc00f7000c
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 491b03ac-e55a-5bb9-8c78-cfb516d27c75
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Merchant = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    View = Source{[Schema = "bi", Item = "pbi_merchant"]}[Data]
+				in
+				    View
+
+	annotation PBI_ResultType = Table

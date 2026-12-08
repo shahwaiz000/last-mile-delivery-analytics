@@ -1,0 +1,124 @@
+{
+  "name": "Last-Mile Blue",
+  "dataColors": [
+    "#3861AA",
+    "#24212E",
+    "#657275",
+    "#AFC0DD",
+    "#7C96C6",
+    "#1F3C73",
+    "#2E7D5B",
+    "#C0392B"
+  ],
+  "foreground": "#24212E",
+  "foregroundNeutralSecondary": "#657275",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F5F7FB",
+  "tableAccent": "#3861AA",
+  "good": "#2E7D5B",
+  "bad": "#C0392B",
+  "neutral": "#657275",
+  "maximum": "#1F3C73",
+  "center": "#7C96C6",
+  "minimum": "#D9E2F1",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#24212E"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#657275"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#3861AA"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "legend": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F7FB"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F7FB"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "backColor": {
+              "solid": {
+                "color": "#020822"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "total": [
+          {
+            "backColor": {
+              "solid": {
+                "color": "#D9E2F1"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

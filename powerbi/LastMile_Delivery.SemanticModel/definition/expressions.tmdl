@@ -1,0 +1,9 @@
+expression PgServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ab2ae72e-8882-5977-b41f-7d6ac672d44b
+
+	annotation PBI_ResultType = Text
+
+expression PgDatabase = "lastmile_analytics" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: dadaf22c-2adb-5f1e-97a9-7f019202a977
+
+	annotation PBI_ResultType = Text
